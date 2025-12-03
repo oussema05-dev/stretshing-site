@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Polaris - Stretch & Mobility</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #0a0e27;
+            color: #fff;
+            overflow-x: hidden;
+        }
+        
+        /* Navigation */
+        nav {
+            position: fixed;
+            width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(10, 14, 39, 0.95);
+            backdrop-filter: blur(10px);
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 2px;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.3s;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 0 50px;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1d3a 100%);
+        }
+        
+        .hero-content {
+            text-align: center;
+            z-index: 2;
+            max-width: 900px;
+        }
+        
+        .hero h1 {
+            font-size: 72px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.2;
+            animation: fadeInUp 1s ease;
+        }
+        
+        .hero h2 {
+            font-size: 32px;
+            font-weight: 300;
+            margin-bottom: 30px;
+            color: #a0aec0;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+        
+        .hero p {
+            font-size: 18px;
+            color: #cbd5e0;
+            margin-bottom: 40px;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            padding: 18px 50px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 18px;
+            transition: all 0.3s;
+            animation: fadeInUp 1s ease 0.6s both;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.5);
+        }
+        
+        /* Floating elements */
+        .floating-shape {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.1;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .shape1 {
+            width: 300px;
+            height: 300px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            top: 10%;
+            left: 5%;
+            animation-delay: 0s;
+        }
+        
+        .shape2 {
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            bottom: 15%;
+            right: 10%;
+            animation-delay: 2s;
+        }
+        
+        /* About Section */
+        .about {
+            padding: 120px 50px;
+            background: #0f1229;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 60px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .stat-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-10px);
+            background: rgba(102, 126, 234, 0.1);
+            border-color: rgba(102, 126, 234, 0.3);
+        }
+        
+        .stat-number {
+            font-size: 48px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+        
+        .stat-label {
+            font-size: 18px;
+            color: #a0aec0;
+        }
+        
+        /* Routines Section */
+        .routines {
+            padding: 120px 50px;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1d3a 100%);
+        }
+        
+        .routine-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .routine-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 25px;
+            overflow: hidden;
+            transition: all 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .routine-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(102, 126, 234, 0.3);
+        }
+        
+        .routine-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 64px;
+        }
+        
+        .routine-content {
+            padding: 30px;
+        }
+        
+        .routine-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+        
+        .routine-desc {
+            color: #a0aec0;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        
+        .routine-duration {
+            display: inline-block;
+            padding: 8px 20px;
+            background: rgba(102, 126, 234, 0.2);
+            border-radius: 20px;
+            color: #667eea;
+            font-weight: 600;
+        }
+        
+        /* Challenge Section */
+        .challenge {
+            padding: 120px 50px;
+            background: #0f1229;
+            text-align: center;
+        }
+        
+        .challenge-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .challenge h2 {
+            font-size: 42px;
+            margin-bottom: 30px;
+        }
+        
+        .challenge p {
+            font-size: 18px;
+            color: #a0aec0;
+            margin-bottom: 40px;
+            line-height: 1.8;
+        }
+        
+        .challenge-button {
+            display: inline-block;
+            padding: 18px 50px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 18px;
+            transition: all 0.3s;
+            box-shadow: 0 10px 30px rgba(245, 87, 108, 0.3);
+        }
+        
+        .challenge-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(245, 87, 108, 0.5);
+        }
+        
+        /* Footer */
+        footer {
+            padding: 60px 50px;
+            background: #0a0e27;
+            text-align: center;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .footer-logo {
+            font-size: 32px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+        }
+        
+        .footer-tagline {
+            color: #a0aec0;
+            margin-bottom: 30px;
+        }
+        
+        .footer-contact {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .footer-contact a {
+            color: #667eea;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .footer-contact a:hover {
+            color: #764ba2;
+        }
+        
+        .team-members {
+            color: #718096;
+            font-size: 14px;
+            margin-top: 30px;
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(5deg);
+            }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav {
+                padding: 20px 30px;
+            }
+            
+            .nav-links {
+                gap: 20px;
+            }
+            
+            .hero h1 {
+                font-size: 42px;
+            }
+            
+            .hero h2 {
+                font-size: 24px;
+            }
+            
+            .section-title {
+                font-size: 36px;
+            }
+            
+            .hero, .about, .routines, .challenge {
+                padding: 80px 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">POLARIS</div>
+        <ul class="nav-links">
+            <li><a href="#home">Accueil</a></li>
+            <li><a href="#about">À propos</a></li>
+            <li><a href="#routines">Routines</a></li>
+            <li><a href="#challenge">Challenge</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="floating-shape shape1"></div>
+        <div class="floating-shape shape2"></div>
+        <div class="hero-content">
+            <h1>STRETCH & MOBILITY</h1>
+            <h2>Move Your Body, Free Your Mind</h2>
+            <p>Parce que ton corps mérite du mouvement et ton esprit mérite la paix. Rejoins la communauté Polaris et transforme ta routine d'étude en un moment de bien-être.</p>
+            <a href="#routines" class="cta-button">Commencer Mon Journey</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <h2 class="section-title">Pourquoi le Stretching ?</h2>
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number">46%</div>
+                <div class="stat-label">des étudiants souffrent de tensions musculaires</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">9h</div>
+                <div class="stat-label">assis par jour en moyenne</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">7.7%</div>
+                <div class="stat-label">seulement s'étirent régulièrement</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">51%</div>
+                <div class="stat-label">croient aux bénéfices du stretching</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Routines Section -->
+    <section class="routines" id="routines">
+        <h2 class="section-title">Nos Routines</h2>
+        <div class="routine-grid">
+            <div class="routine-card">
+                <div class="routine-image">🌅</div>
+                <div class="routine-content">
+                    <h3 class="routine-title">Morning Routine</h3>
+                    <p class="routine-desc">Réveille ton corps en douceur avec un flow matinal qui booste ta circulation et réduit la raideur.</p>
+                    <span class="routine-duration">5-10 min</span>
+                </div>
+            </div>
+            <div class="routine-card">
+                <div class="routine-image">📚</div>
+                <div class="routine-content">
+                    <h3 class="routine-title">Study Break Reset</h3>
+                    <p class="routine-desc">Une pause rapide pour soulager les tensions du cou, des épaules et du dos après de longues heures d'étude.</p>
+                    <span class="routine-duration">3-5 min</span>
+                </div>
+            </div>
+            <div class="routine-card">
+                <div class="routine-image">🌙</div>
+                <div class="routine-content">
+                    <h3 class="routine-title">Evening Release</h3>
+                    <p class="routine-desc">Décompresse ton corps et ton esprit avec une séquence relaxante avant de dormir.</p>
+                    <span class="routine-duration">10-15 min</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Challenge Section -->
+    <section class="challenge" id="challenge">
+        <div class="challenge-content">
+            <h2 class="section-title">Le 7-Day Challenge</h2>
+            <p>Prêt à transformer ton quotidien ? Rejoins notre défi de 7 jours et découvre comment quelques minutes de stretching peuvent améliorer ta concentration, ton énergie et ton bien-être général.</p>
+            <p><strong>Chaque jour :</strong> Breathe • Stretch • Flow • Focus</p>
+            <a href="#" class="challenge-button">Rejoindre le Challenge</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-logo">POLARIS</div>
+            <p class="footer-tagline">Move for your body, breathe for your mind, grow for your future.</p>
+            <div class="footer-contact">
+                <a href="mailto:hello@flowbetter.com">📧 hello@flowbetter.com</a>
+                <a href="tel:71312312">📞 71 312 312</a>
+                <a href="#">💬 @flowbetter</a>
+            </div>
+            <div class="team-members">
+                <p><strong>Team Polaris :</strong></p>
+                <p>Malek Kassous • Mohamed Zaghdoud • Melek Souissi • Rayen Jaidi • Sadok Nechi • Oussema Benjemaa</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 1s ease forwards';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.stat-card, .routine-card').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
